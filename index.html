@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Lessiom 13 RWD</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+            *{
+                box-sizing: border-box;
+                /*把線條內容包在盒子裡*/
+            }
+
+            .a{
+                flex: 0 0 100%;
+            }
+            .b{
+                flex: 0 0 100%;
+            }
+            .c,.f{
+                flex: 0 0 100%;
+            }
+            .d,.e{
+                flex: 0 0 100%;
+            }
+            /*RWD樣式*/
+            .backgroundLA{
+                position: absolute;
+                color: #bf9f91;
+                font-size: 250px;
+                pointer-events: none;
+                opacity: 0.3;
+                position: absolute;
+
+                top: -100px;      /* 垂直置中 */
+                left: 10%;  /* 初始在畫面左邊外 */
+    
+                transform: rotate(90deg) translateX(-300px); /* 初始向左滑出 */
+                transform-origin: left center;
+
+                animation: slideIn 1.5s ease forwards; /* 加入動畫 */
+                }
+            .backgroundLA.active{
+                color: rgb(255, 98, 0);
+                transform: rotate(90deg) translateY(-50%) scale(1.1);
+                opacity: 0.5;
+                }
+            .backgroundLA.animateScale {
+                animation: scaleUp 1s ease forwards;
+                }
+
+        </style>
+    </head>
+    <body>
+        <h2>網頁程式設計期末</h2>
+            <div class="backgroundLA">HOME<!-- DON'T -->
+            </div>
+
+        <div class="container">
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="works.html">Works</a>
+                <!--導航列-->
+            </nav>
+            <div class="block c">
+                <img src="images/雪.jpg">
+            </div>
+            <div>
+            <h4>我是林怡君，就讀台南應用科技大學，我信賴，普拿疼</h4>
+            </div>
+        </div>
+                <div class="footer">
+            @2025       更多/更好
+        </div>
+    </body>
+    <script>
+        const homeBtn = document.getElementById('btnHome');
+        const backgroundText = document.querySelector('.backgroundLA');
+
+        homeBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // 阻止跳轉頁面
+            backgroundText.classList.toggle('active');
+        });
+</script>
+</html>
