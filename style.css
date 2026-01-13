@@ -1,0 +1,161 @@
+           
+            body{
+                margin: 0;
+                padding: 40px 0;
+            }
+           nav{
+                flex: 0 0 100%;
+                text-align: center;
+                margin-bottom: 64px;
+            }
+            nav a{
+                margin: 0 14px;
+                text-decoration: none;
+                font-weight: bold;
+                padding: 20px 15px;
+                background-color: rgb(241, 232, 228);
+                border-radius: 5px;
+                border: none;
+                font-size: medium;
+                color: rgb(255, 98, 0);
+            }
+            nav a:hover{
+            transition: color 0.3s ease;
+            background-color: rgb(255, 98, 0);
+            color: rgb(255, 245, 240);
+            }
+            .container{
+                max-width: 1024px;
+                margin: 0 auto;
+                display: flex;
+                /*讓區塊排列*/
+                flex-wrap: wrap;
+                /*空間不夠換行*/
+            }            
+
+            h2{
+                width: 100%;
+                text-align: center;
+                margin-bottom: 32px;
+                cursor: pointer;
+                color: rgb(255, 98, 00);
+                transition: color 0.3s ease;
+
+            }
+            h4{
+                color: rgb(83, 24, 3);
+            }
+            h2:hover{
+                color: #ffc4b7;
+            }
+            .block{
+                border: solid 3px rgb(255, 255, 255);
+                height: 400px;
+                display: flex;          /* 使用 Flex 佈局 */
+                flex-direction: column; /* 由上而下排列 */
+                overflow: hidden;
+                overflow-y: hidden;
+
+                transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+                position: relative;
+                z-index: 1;
+            }
+            .block:hover{
+                transform: scale(1.05);
+                z-index: 10;           
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2); 
+            }
+            .block img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: color 1s ease;
+            }
+            .block:hover img{
+                transform: scale(1.1);
+            }
+            .block::-webkit-scrollbar {
+                width: 6px;
+            }
+            .block::-webkit-scrollbar-thumb {
+            background: #e49976;
+            border-radius: 10px;
+            }
+
+            .block h4 {
+                position: absolute;  
+                top: 20px;       
+                left: 20px;         
+                margin: 0;         
+                z-index: 5;        
+                border-radius: 5px;
+                
+
+                color: rgb(224, 89, 11);
+                font-size: 1.5rem;
+                background: rgba(230, 230, 230, 1);
+                padding: 5px 10px;
+                pointer-events: none;
+                
+
+                transition: transform 0.6s ease;
+}
+            .footer{
+                font-size: 12px;
+                text-align: center;
+                color: rgb(222, 118, 77);
+            }
+
+            @media screen and (max-width: 400px){
+                .b,.c,.d,.e,.f{
+                    flex: 0 0 100%;
+                }
+            }
+            @media screen and (max-width: 800px){
+                .b{
+                    flex: 0 0 100%;
+                }
+                .c,.d,.e,.f{
+                    flex: 0 0 50%;
+                }
+            }
+
+
+
+            .lightbox{
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,.6);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 999;
+                }
+
+            .lightbox img{
+                max-width: 80%;
+                max-height: 80%;
+                }
+
+            /* 關鍵：被點到時顯示 */
+            .lightbox:target{
+                display: flex;
+                }
+
+            .close{
+                position: absolute;
+                inset: 0;
+                }
+
+
+            @keyframes slideIn {
+                0% {
+                transform: rotate(90deg) translateY(-300px);
+                opacity: 0;
+                }
+                100% {
+                transform: rotate(90deg) translateY(0);
+                opacity: 0.3;
+                }
+                }
